@@ -18,15 +18,24 @@ struct Restaurant
 
 //Adding the function protie
 Restaurant createRestaurant(); 
+void displayRestaurant(const Restaurant& r);
 
 int main() 
 {
-    //One restraunt obj 
-    Restaurant testRestaurant = createRestaurant();
+    //part 3 we need to create a bunch of rest obj's
 
-    //running portion for milestone 1
-    cout << "\nRestaurant created \n";
-    cout << "Name: " << testRestaurant.name << endl;
+    Restaurant r1 = createRestaurant();
+    Restaurant r2 = createRestaurant();
+    Restaurant r3 = createRestaurant();
+    Restaurant r4 = createRestaurant();
+
+    cout << "\n----- Restraunt List -----\n\n";
+
+    //now displaying every resty
+    displayRestaurant(r1);
+    displayRestaurant(r2);
+    displayRestaurant(r3);
+    displayRestaurant(r4);
 
     return 0;
 }
@@ -54,4 +63,15 @@ Restaurant createRestaurant()   //prompts user for data on rest
 
    return temp;
 
+} 
+//part 2 
+void displayRestaurant(const Restaurant& r)
+{
+    cout << "-------------------------------------\n";
+    cout << "Name: " << r.name << endl;
+    cout << "Address: " << r.address << endl;
+    cout << "Cuisine: " << r.cuisine << endl;
+    cout << "Rating: " << r.rating << " / 5" << endl;
+    cout << "Avg Price: $" << r.averagePrice << endl;
+    cout << "------------------------\n\n";
 }
